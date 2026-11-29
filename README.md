@@ -105,9 +105,10 @@ The same flows work for everyone. What changes is **how many people sit in each 
 
 1. **Weeks 1 to 2:** Set up the single front door (service desk or ticketing tool), define priorities (P1 to P4), and agree the communication channels.
 2. **Weeks 3 to 4:** Publish the request catalogue and approval matrix. Start tracking everything in tickets.
-3. **Month 2:** Introduce change enablement and the procurement and vendor flow.
-4. **Month 3:** Start problem management, knowledge articles, and the first monthly service review.
-5. **Ongoing:** Review KPIs, run post-incident reviews, and improve one thing every month.
+3. **Month 2:** Introduce change enablement, the procurement and vendor flow, and a basic asset register (start with laptops and phones).
+4. **Month 3:** Start problem management, knowledge articles, the first monthly service review, and the first asset audit.
+5. **Months 4 to 6:** Add security incident handling, backup and recovery testing, and formal service level reporting.
+6. **Ongoing:** Review KPIs, run post-incident reviews, and improve one thing every month.
 
 ---
 

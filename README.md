@@ -6,7 +6,7 @@
 
 ## A Quick Introduction
 
-I have spent over 20 years building my career across multiple corporate organisations, including prestigious Class A companies, leading IT teams and delivering enterprise technology solutions. I have been the person on the bridge call at 2 AM during a P1, the person defending a hardware budget in front of Finance, and the person who had to explain to a CEO why a "small change" took down a customer-facing system.
+I have spent over 20 years building my career across multiple corporate organisations, including large, well-known organisations, leading IT teams and delivering enterprise technology solutions. I have been the person on the bridge call at 2 AM during a P1, the person defending a hardware budget in front of Finance, and the person who had to explain to a CEO why a "small change" took down a customer-facing system.
 
 Across all of those years, one lesson keeps repeating: **good IT is rarely about the best tool or the smartest engineer. It is about a simple, well-understood process that everyone follows, even when things get stressful.**
 
@@ -41,16 +41,24 @@ flowchart LR
     SD --> SR[Service Request Management]
     SR --> PV[Procurement and Vendor Management]
     SR --> AC[Access: Joiner / Mover / Leaver]
+    PV --> AM[Asset Management<br/>Request to Disposal]
+    AC --> AM
+    IM -.-> AM
     IM --> PM[Problem Management]
+    IM --> SEC[Security Incident Management]
+    IM --> DR[Backup, DR and Continuity]
     PM --> CE[Change Enablement]
     SR --> CE
     CE --> KB[Knowledge Management]
     IM --> KB
     PM --> KB
+    SLM[Service Level Management] -.-> SD
     GOV[Governance, KPIs and Continual Improvement] -.-> SD
     GOV -.-> IM
     GOV -.-> CE
     GOV -.-> PV
+    GOV -.-> AM
+    GOV -.-> SLM
 ```
 
 ---
@@ -68,11 +76,17 @@ flowchart LR
 | 7 | [Communication and Escalation Standard](docs/07-communication-and-escalation.md) | Channels, templates, who to tell and when |
 | 8 | [Governance, Roles, KPIs and Review](docs/08-governance-roles-and-kpis.md) | RACI, metrics, review cadence, continual improvement |
 | 9 | [End-to-End Process Flows](docs/09-end-to-end-process-flows.md) | Master flowchart, visual index of every flow in this repository |
-
+| 10 | [IT Asset Management](docs/10-asset-management.md) | Request to disposal, audits, lost or stolen devices, licences, KPIs |
+| 11 | [Security Incident Management](docs/11-security-incident-management.md) | Phishing, compromised accounts, malware, data exposure, severity levels |
+| 12 | [Backup, Disaster Recovery and Continuity](docs/12-backup-disaster-recovery-and-continuity.md) | RTO and RPO, 3-2-1 backups, restore tests, DR invocation |
+| 13 | [Service Level Management](docs/13-service-level-management.md) | Priority matrix, SLA targets, clock rules, monthly reporting |
 ---
+## Templates
+
+Ready-to-use forms are in the [templates](templates/README.md) folder: asset request, equipment acceptance, disposal checklist, post-incident review, and RACI.
 
 ## Scaling This to Your Size
-
+Replace them with values that suit your company's currency and budget culture. Use the [thresholds worksheet](docs/00-start-here.md#thresholds-worksheet) to record your own values in one place.
 The same flows work for everyone. What changes is **how many people sit in each role** and **how strict the thresholds are**.
 
 | Area | Small (up to ~200) | Mid-size (~200 to 2,000) | Large (2,000+) |
@@ -107,16 +121,25 @@ The same flows work for everyone. What changes is **how many people sit in each 
 - **SLA:** The time we promise to respond and resolve.
 - **CMDB / Asset Register:** The record of what we own and how it connects.
 - **MSA / NDA / DPA:** Master Service Agreement, Non-Disclosure Agreement, Data Processing Agreement.
+- **Asset:** Anything of value that IT owns or manages: hardware, software, licences, and cloud resources.
+- **Asset Tag:** A unique label or ID that links a physical item to its record in the register.
+- **Data Sanitisation:** Securely erasing or destroying storage so data cannot be recovered.
+- **Certificate of Disposal:** Proof from a disposal partner that an asset was destroyed or recycled properly.
+- **Shelfware:** Software that is paid for but not used.
+- **RTO / RPO:** How long we can be down, and how much data we can afford to lose.
+- **Security Incident:** An event that threatens the confidentiality, integrity, or availability of information or systems.
 ---
 One last thing
-These are starting points, not legal or compliance advice. Every organization is different, so adjust them to fit your own rules and your own risks.
+One last thing: these are starting points, not legal or compliance advice. Every organisation is different, so adjust them to fit your own rules and your own risks.
 
 ## Contributing
 
-Found a gap? Have a better way? Open an issue or raise a pull request. Process documents should be living documents, reviewed at least **twice a year**.
+Found a gap? Have a better way? Open an issue or raise a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)). Process documents should be living documents, reviewed at least **twice a year**.
+## Licence
 
+Released under the [MIT Licence](LICENSE). You are free to use, copy, and adapt this material. Attribution is appreciated but not required.
 ---
 
 *Document owner: Head of IT / IT Service Owner*
-*Version: 1.0.1*
+*Version: 1.1.0* *Last reviewed: November 2026*
 *Review cycle: Every 6 months*
